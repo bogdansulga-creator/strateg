@@ -1,0 +1,136 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/demo_menu.gd" id="1_demo"]
+[ext_resource type="Texture2D" path="res://assets/generated/emblem_strateg.png" id="2_emblem"]
+[ext_resource type="Texture2D" path="res://assets/generated/title_flourish.png" id="3_flourish"]
+[ext_resource type="Script" path="res://scripts/sfx.gd" id="4_sfx"]
+[ext_resource type="Texture2D" path="res://assets/generated/cover_2_hall.png" id="5_cover"]
+[ext_resource type="Script" path="res://scripts/lang_button.gd" id="6_lang"]
+
+[node name="DemoMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_demo")
+
+[node name="Cover" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_cover")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.55)
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Emblem" type="TextureRect" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(300, 300)
+texture = ExtResource("2_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="RichTextLabel" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(600, 140)
+mouse_filter = 2
+bbcode_enabled = true
+autowrap_mode = 3
+fit_content = true
+scroll_active = false
+text = "Strateg"
+
+[node name="Flourish" type="TextureRect" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(560, 70)
+texture = ExtResource("3_flourish")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tagline" type="Label" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "демо: дорога, деревня и засада на ночном тракте"
+
+[node name="Buttons" type="VBoxContainer" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="PrologueButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "Пролог"
+tooltip_text = "Видео-пролог: засада на лесной дороге"
+
+[node name="ContinueButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "Продолжить"
+tooltip_text = "Демо: продолжить с последнего уровня"
+
+[node name="StartButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "Начать сначала"
+tooltip_text = "Демо: играть с первого уровня — дорога и деревня"
+
+[node name="MapButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "Карта Волков"
+tooltip_text = "Карта земли Волков: выбирай место — играй наши уровни"
+
+[node name="QuitButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "Выход"
+tooltip_text = "Закрыть игру"
+
+[node name="DevMenuButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "В главное меню"
+tooltip_text = "Рабочая кнопка: вернуться в титульное меню проекта"
+
+[node name="LangButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_top = 16.0
+offset_right = -12.0
+offset_bottom = 56.0
+grow_horizontal = 0
+script = ExtResource("6_lang")
+
+[node name="Sfx" type="Node" parent="."]
+script = ExtResource("4_sfx")

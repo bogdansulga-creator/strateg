@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/region_map.gd" id="1_region"]
+[ext_resource type="Script" path="res://scripts/map_spot.gd" id="2_spot"]
+
+[sub_resource type="Resource" id="MapSpot_demo1"]
+script = ExtResource("2_spot")
+position = Vector2(0.59954, 0.54527)
+target = "res://data/levels/demo_01.tres"
+note = "Демо 1: деревня в огне"
+
+[sub_resource type="Resource" id="MapSpot_demo2"]
+script = ExtResource("2_spot")
+position = Vector2(0.55324, 0.46091)
+target = "res://data/levels/demo_02.tres"
+note = "Демо 2: искра в дыму"
+
+[sub_resource type="Resource" id="MapSpot_demo3"]
+script = ExtResource("2_spot")
+position = Vector2(0.44599, 0.63683)
+target = "res://data/levels/demo_03.tres"
+note = "Демо 3: засада на тракте"
+
+[node name="RegionMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_region")
+spots = Array[ExtResource("2_spot")]([SubResource("MapSpot_demo1"), SubResource("MapSpot_demo2"), SubResource("MapSpot_demo3")])

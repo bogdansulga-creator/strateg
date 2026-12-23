@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/units/unit_general.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Светоч"
+icon = ExtResource("2_icon")
+is_general = true
+health = 12
+attack = 6
+armour = 6
+speed = 1
+ability = "Командир. Собирает отряд до 6 единиц: они движутся со скоростью генерала и держатся не дальше 2 гексов от него. Гибель Светоча - условие поражения."

@@ -1,0 +1,268 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/prologue_2d.gd" id="1_dir"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_road_pov.png" id="2_road"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_reins.png" id="3_reins"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_branch_v2.png" id="4_branch"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_impact.png" id="5_impact"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_collapse.png" id="6_collapse"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_ground.png" id="7_ground"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_aftermath.png" id="8_after"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_bird.png" id="9_bird"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_drop.png" id="10_drop"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_legs.png" id="11_legs"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_hand.png" id="12_hand"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_reins_drop.png" id="13_reins_drop"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_mist_road.png" id="14_mist"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_hero_back.png" id="15_hero"]
+[ext_resource type="Texture2D" path="res://assets/generated/fx_fog_wisp.png" id="16_fog"]
+[ext_resource type="Texture2D" path="res://assets/generated/prologue_emblem_bg.png" id="17_emblem_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/emblem_strateg.png" id="18_emblem"]
+[ext_resource type="AudioStream" path="res://addons/soundza_game_sfx_starter/whooshes_swings/fast_metal_whoosh.wav" id="19_whoosh"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/sfx_crossbow_click.mp3" id="20_click"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/sfx_horse_scream_v2.mp3" id="21_neigh"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_forest_v3.mp3" id="22_forest"]
+[ext_resource type="AudioStream" path="res://assets/generated/music/epilogue_road.mp3" id="23_music"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_wounded.mp3" id="24_wounded"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/sfx_branch_creak.mp3" id="25_branch"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/sfx_saddle_creak.mp3" id="26_saddle"]
+[ext_resource type="Shader" path="res://shaders/film_overlay.gdshader" id="27_shader"]
+[ext_resource type="Script" path="res://scripts/lang_button.gd" id="30_lang"]
+
+[sub_resource type="ShaderMaterial" id="film_mat"]
+shader = ExtResource("27_shader")
+
+[node name="Prologue2D" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dir")
+shots = Array[Texture2D]([ExtResource("2_road"), ExtResource("3_reins"), ExtResource("4_branch"), ExtResource("9_bird"), ExtResource("10_drop"), ExtResource("5_impact"), ExtResource("11_legs"), ExtResource("6_collapse"), ExtResource("7_ground"), ExtResource("12_hand"), ExtResource("8_after"), ExtResource("13_reins_drop"), ExtResource("15_hero"), ExtResource("14_mist")])
+
+[node name="ShotBack" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shot" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_road")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Fog1" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.13)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_fog")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fog2" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.09)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_right = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_fog")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Film" type="ColorRect" parent="."]
+material = SubResource("film_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Flash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.78, 0.78, 0.8, 0)
+
+[node name="Black" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.01, 0.01, 0.012, 0)
+
+[node name="LinePlate" type="PanelContainer" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 130.0
+offset_top = -200.0
+offset_right = -130.0
+offset_bottom = -124.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Line" type="Label" parent="LinePlate"]
+layout_mode = 2
+text = "Двадцать лет войны. Я видел, как падают империи, и как умирают друзья. Пора завязывать."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.04, 0)
+
+[node name="Caption" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.76, 1)
+theme_override_font_sizes/font_size = 34
+text = "Посмотрим, что будет дальше"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EmblemScreen" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EmblemBg" type="TextureRect" parent="EmblemScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_emblem_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Emblem" type="TextureRect" parent="EmblemScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("18_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkipButton" type="Button" parent="."]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 176.0
+offset_bottom = 56.0
+text = "Пропустить"
+tooltip_text = "Пропустить пролог (Esc)"
+
+[node name="LangButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_top = 16.0
+offset_right = -12.0
+offset_bottom = 56.0
+grow_horizontal = 0
+script = ExtResource("30_lang")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_music")
+volume_db = -10.0
+
+[node name="Forest" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("22_forest")
+volume_db = -12.0
+
+[node name="Wounded" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("24_wounded")
+volume_db = -6.0
+
+[node name="Whoosh" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_whoosh")
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_click")
+
+[node name="Neigh" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_neigh")
+
+[node name="Branch" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("25_branch")
+volume_db = -6.0
+
+[node name="Saddle" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("26_saddle")
+volume_db = -6.0

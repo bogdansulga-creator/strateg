@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_stats.gd" id="1_stats"]
+[ext_resource type="Script" path="res://scripts/level_data.gd" id="2_level"]
+[ext_resource type="Resource" path="res://data/units/sword.tres" id="3_sword"]
+
+[resource]
+script = ExtResource("2_level")
+id = "demo_walk_forest"
+title = "Обучение: дорога к опушке"
+objective = "Цель: дойти до опушки — гекс обведён золотом."
+hint = "Идти больно, но надо: шаг за шагом к краю леса."
+gather_enabled = false
+shields_enabled = false
+block_enabled = false
+start_health_share = 0.75
+goal_cell = Vector2i(7, 3)
+map_layout = Array[String](["FFFFGGGGFFFF", "FFFGGGGGFFFF", "FFGGGGGGGFFF", "FGGGGYYYYGGF", "FFGGGGGGGFFF", "FFFGGGGGFFFF"])
+units = Array[Dictionary]([{
+"cell": Vector2i(5, 4),
+"faction": 0,
+"stats": ExtResource("3_sword")
+}])
+win_text = "Опушка. Впереди — зарево, крики и лязг стали. Отдышался — и вперёд."

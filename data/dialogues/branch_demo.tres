@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="Dialogue" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue.gd" id="2_dialogue"]
+[ext_resource type="Texture2D" path="res://assets/generated/count_1b.png" id="3_count"]
+[ext_resource type="Texture2D" path="res://assets/generated/soldier_2c.png" id="4_soldier"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1_line")
+right_side = false
+speaker = "Граф"
+text = "Ты вернулся. Вижу по лицу: дело сделано."
+portrait = ExtResource("3_count")
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1_line")
+right_side = false
+speaker = "Граф"
+text = "Хмур, значит? Партия за мной. Служи: долг платежом красен."
+portrait = ExtResource("3_count")
+condition = "проигрыш"
+effect = "долг"
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("1_line")
+right_side = false
+speaker = "Граф"
+text = "Победил. Слово держу: поместье твоё."
+portrait = ExtResource("3_count")
+condition = "!проигрыш"
+effect = "грамота"
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("1_line")
+right_side = true
+speaker = "Солдат"
+text = "Дорога вышла нелёгкой, милорд."
+portrait = ExtResource("4_soldier")
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("1_line")
+right_side = true
+speaker = "Солдат"
+text = "Какие будут приказы?"
+portrait = ExtResource("4_soldier")
+condition = "грамота"
+next = 7
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("1_line")
+right_side = true
+speaker = "Солдат"
+text = "Я в долгу, и я это помню."
+portrait = ExtResource("4_soldier")
+condition = "долг"
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("1_line")
+right_side = false
+speaker = "Граф"
+text = "Ступай. Дальше всё скажет земля."
+portrait = ExtResource("3_count")
+
+[resource]
+script = ExtResource("2_dialogue")
+id = "branch_demo"
+title = "Проба: ветка и флаги"
+lines = Array[ExtResource("1_line")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7")])

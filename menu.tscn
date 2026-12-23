@@ -1,0 +1,171 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/generated/emblem_strateg.png" id="2_emblem"]
+[ext_resource type="Texture2D" path="res://assets/generated/title_flourish.png" id="3_flourish"]
+[ext_resource type="Script" path="res://scripts/sfx.gd" id="4_sfx"]
+[ext_resource type="Texture2D" path="res://assets/generated/cover_2_hall.png" id="5_cover"]
+[ext_resource type="Script" path="res://scripts/lang_button.gd" id="6_lang"]
+[ext_resource type="Script" path="res://scripts/settings_panel.gd" id="7_settings"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+map_scene = ""
+
+[node name="Cover" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_cover")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.55)
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Emblem" type="TextureRect" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(300, 300)
+texture = ExtResource("2_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="RichTextLabel" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(600, 140)
+mouse_filter = 2
+bbcode_enabled = true
+autowrap_mode = 3
+fit_content = true
+scroll_active = false
+text = "Strateg"
+
+[node name="Flourish" type="TextureRect" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(560, 70)
+texture = ExtResource("3_flourish")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tagline" type="Label" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "гексовая стратегия: строй, манёвр, местность"
+
+[node name="Columns" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 28
+
+[node name="GameColumn" type="VBoxContainer" parent="Column/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GameTitle" type="Label" parent="Column/Columns/GameColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.66, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "Игра"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="Column/Columns/GameColumn"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "Продолжить"
+tooltip_text = "Вернуться в последний бой кампании"
+
+[node name="SettingsButton" type="Button" parent="Column/Columns/GameColumn"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "Настройки"
+tooltip_text = "Громкость музыки и звуков, полный экран"
+
+[node name="QuitButton" type="Button" parent="Column/Columns/GameColumn"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "Выход"
+tooltip_text = "Закрыть игру"
+
+[node name="WorkColumn" type="VBoxContainer" parent="Column/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WorkTitle" type="Label" parent="Column/Columns/WorkColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.66, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "Рабочее"
+horizontal_alignment = 1
+
+[node name="DemoButton" type="Button" parent="Column/Columns/WorkColumn"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+text = "Начать Демо"
+tooltip_text = "Демо: меню демо — начать или продолжить"
+
+[node name="SettingsPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_settings")
+
+[node name="CoverSwitch" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -284.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 58.0
+grow_horizontal = 0
+tooltip_text = "Сменить обложку: следующая из пяти готовых"
+text = "Фон: Зал гербов"
+
+[node name="LangButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -390.0
+offset_top = 18.0
+offset_right = -294.0
+offset_bottom = 58.0
+grow_horizontal = 0
+script = ExtResource("6_lang")
+
+[node name="Sfx" type="Node" parent="."]
+script = ExtResource("4_sfx")

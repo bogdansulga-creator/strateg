@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="GeoVariant" format=3]
+
+[ext_resource type="Script" path="res://scripts/world_place.gd" id="1_bkywh"]
+[ext_resource type="Texture2D" path="res://assets/generated/crest_wolf_color.png" id="2_4ukwm"]
+[ext_resource type="Script" path="res://scripts/world_road.gd" id="3_r4o07"]
+[ext_resource type="Script" path="res://scripts/geo_variant.gd" id="4_ttcc6"]
+
+[sub_resource type="Resource" id="Resource_i0bdj"]
+script = ExtResource("1_bkywh")
+title = "Хьельмар"
+note = "Север, дом Волка: рудники и оружейные дворы, лучшая тяжёлая пехота. Наш Аридум стоит на их полях у Студеной."
+position = Vector2(0.199, 0.094)
+crest = ExtResource("2_4ukwm")
+house = "Волка"
+area = PackedVector2Array()
+area_color = Color(0.45, 0.52, 0.62, 1)
+star_color = Color(0.45, 0.52, 0.62, 1)
+
+[sub_resource type="Resource" id="Resource_5vnha"]
+script = ExtResource("1_bkywh")
+kind = 2
+title = "Скарнхолл"
+note = "Город графа Хальгара Скарна: два дня верхом от деревни Аридум."
+position = Vector2(0.191, 0.276)
+area = PackedVector2Array()
+
+[sub_resource type="Resource" id="Resource_3i5fr"]
+script = ExtResource("1_bkywh")
+kind = 6
+title = "Монастырь при Озере"
+note = "Обитель отца Ансельма на озере: шесть часов верхом от усадьбы."
+position = Vector2(0.457, 0.375)
+area = PackedVector2Array()
+
+[sub_resource type="Resource" id="Resource_ngtct"]
+script = ExtResource("1_bkywh")
+kind = 2
+title = "Брод на Студеной"
+note = "Брод через Студеную: четыре часа верхом от усадьбы."
+position = Vector2(0.082, 0.297)
+area = PackedVector2Array()
+
+[sub_resource type="Resource" id="Resource_eqtsx"]
+script = ExtResource("1_bkywh")
+kind = 4
+title = "Аридум"
+note = "Наша деревня Аридум: усадьба, шесть-десять дворов, река Студеная рядом (решение автора 14.12.2026)."
+position = Vector2(0.266, 0.724)
+area = PackedVector2Array()
+
+[sub_resource type="Resource" id="Resource_nofi4"]
+script = ExtResource("1_bkywh")
+kind = 1
+title = "Ярнстад"
+note = "Столица Волков: готический замок в семь высоких башен у реки, в горах."
+position = Vector2(0.707, 0.12)
+crest = ExtResource("2_4ukwm")
+house = "Волка"
+area = PackedVector2Array()
+area_color = Color(0.45, 0.52, 0.62, 1)
+star_color = Color(0.45, 0.52, 0.62, 1)
+
+[sub_resource type="Resource" id="Resource_bkcgn"]
+script = ExtResource("3_r4o07")
+from_place = "Аридум"
+to_place = "Брод на Студеной"
+days = "4 часа"
+bend = Vector2(0.05, -0.03)
+
+[sub_resource type="Resource" id="Resource_hu866"]
+script = ExtResource("3_r4o07")
+from_place = "Аридум"
+to_place = "Монастырь при Озере"
+days = "6 часов"
+bend = Vector2(0.05, -0.03)
+
+[sub_resource type="Resource" id="Resource_ipufh"]
+script = ExtResource("3_r4o07")
+from_place = "Аридум"
+to_place = "Скарнхолл"
+days = "2 дня"
+bend = Vector2(0.05, -0.03)
+
+[sub_resource type="Resource" id="Resource_xta8q"]
+script = ExtResource("3_r4o07")
+from_place = "Аридум"
+to_place = "Ярнстад"
+days = "4 дня"
+bend = Vector2(0.05, -0.03)
+
+[sub_resource type="Resource" id="Resource_p1ooc"]
+script = ExtResource("3_r4o07")
+from_place = "Скарнхолл"
+to_place = "Ярнстад"
+days = "2 дня"
+bend = Vector2(0.05, -0.03)
+
+[resource]
+script = ExtResource("4_ttcc6")
+title = "Земли Волков"
+note = "Крупная карта земель Волков: поместье Аридум, озеро с монастырём, брод на Студеной, Скарнхолл и Ярнстад, тракты между ними. День пути тут длиннее, чем на карте мира: по этой карте ходят между местами."
+canvas_days = Vector2(6, 4.5)
+places = Array[ExtResource("1_bkywh")]([SubResource("Resource_i0bdj"), SubResource("Resource_5vnha"), SubResource("Resource_3i5fr"), SubResource("Resource_ngtct"), SubResource("Resource_eqtsx"), SubResource("Resource_nofi4")])
+roads = Array[ExtResource("3_r4o07")]([SubResource("Resource_bkcgn"), SubResource("Resource_hu866"), SubResource("Resource_ipufh"), SubResource("Resource_xta8q"), SubResource("Resource_p1ooc")])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" path="res://assets/units/unit_pitchfork.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Вилы"
+icon = ExtResource("2_icon")
+is_general = false
+health = 6
+attack = 4
+armour = 0
+speed = 1
+can_disengage = true
+forest_bonus = true
+ability = "Ополчение. Без брони, поэтому гибнет с одного удара почти любого противника. Бонус к скорости в лесу."

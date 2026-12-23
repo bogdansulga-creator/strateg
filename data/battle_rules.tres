@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle_rules.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+activations_per_turn = 4
+od_per_unit = 2
+villager_forest_bonus_od = 1
+cavalry_forest_border_od = 2
+river_enter_od = 1
+river_exit_od = 1
+river_step_od = 1
+river_death_share = 0.3
+land_to_water_bonus = 0.25
+hill_enter_od = 2
+hill_step_od = 2
+hill_descent_od = 1

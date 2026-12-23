@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# локальный плагин Зивы, в резервную копию не идёт
+addons/ziva_agent/
+
+
+# музыка боя и меню: паки магазина, тяжёлые; ставятся заново, в копию не идут
+/FinalMusicPackFolder/
+/Fantasy & Adventure Music Loops/
+/Battle Music Loops/
+/Medieval & Ancient Music Loops/
+
+# служебные части Ziva: тестовые копии проекта, видео прогонов; не в копию
+.ziva/

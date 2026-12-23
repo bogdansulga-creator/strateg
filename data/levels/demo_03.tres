@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_stats.gd" id="1_m0v4c"]
+[ext_resource type="Script" path="res://scripts/level_data.gd" id="2_vagpl"]
+[ext_resource type="Resource" path="res://data/units/sword.tres" id="3_50vbi"]
+[ext_resource type="Resource" path="res://data/units/pitchfork.tres" id="4_5ag8m"]
+
+[resource]
+script = ExtResource("2_vagpl")
+id = "demo_03"
+title = "Демо: третий бой"
+objective = "Цель: уничтожить все юниты противника."
+hint = "Лес стеной, бой идёт по проходу в середине карты."
+gather_enabled = false
+shields_enabled = false
+block_enabled = false
+start_health_share = 0.75
+map_layout = Array[String](["FFFFFFFFFFGYYGFFFFFFFFFF", "FFFFFFFFFFGYYGFFFFFFFFFF", "FFFFFFFFFFGYYGFFFFFFFFFF", "FFFFFFFFFFGYYGFFFFFFFFFF", "FFFFFFFFFFGYYGFFFFFFFFFH", "FFFFFFFFFFGYYGFFFFFFFFHH", "FFFFFFFFFFGYYGFFFFFFFFHH", "FFFFFFFFFFGYYGFFFFFFFFFF", "FFFFFFFFFFGYYGFFFFFFFFFF", "HHFFFFFFFFGYYGFFFFFFFFFF", "HHHFFFFFFFGYYGFFFFFFFFFF", "HHHFFFFFFFGYYGFFFFFFFFFF", "HFFFFFFFFFGYYGFFFFFFFFFF", "FFFFFFFFFFGYYGFFFFFFFFFF"])
+units = Array[Dictionary]([{
+"cell": Vector2i(12, 5),
+"faction": 1,
+"stats": ExtResource("3_50vbi")
+}, {
+"cell": Vector2i(11, 4),
+"faction": 1,
+"stats": ExtResource("3_50vbi")
+}, {
+"cell": Vector2i(10, 5),
+"faction": 1,
+"stats": ExtResource("3_50vbi")
+}, {
+"cell": Vector2i(13, 4),
+"faction": 1,
+"stats": ExtResource("3_50vbi")
+}, {
+"cell": Vector2i(12, 9),
+"faction": 0,
+"stats": ExtResource("3_50vbi")
+}, {
+"cell": Vector2i(10, 9),
+"faction": 0,
+"stats": ExtResource("4_5ag8m")
+}, {
+"cell": Vector2i(9, 9),
+"faction": 0,
+"stats": ExtResource("4_5ag8m")
+}, {
+"cell": Vector2i(10, 10),
+"faction": 0,
+"stats": ExtResource("4_5ag8m")
+}, {
+"cell": Vector2i(13, 8),
+"faction": 0,
+"stats": ExtResource("4_5ag8m")
+}, {
+"cell": Vector2i(13, 9),
+"faction": 0,
+"stats": ExtResource("4_5ag8m")
+}, {
+"cell": Vector2i(14, 9),
+"faction": 0,
+"stats": ExtResource("4_5ag8m")
+}, {
+"cell": Vector2i(11, 10),
+"faction": 0,
+"stats": ExtResource("4_5ag8m")
+}])

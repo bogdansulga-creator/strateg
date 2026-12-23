@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="Dialogue" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue.gd" id="2_dialogue"]
+[ext_resource type="Texture2D" path="res://assets/generated/count_1b.png" id="3_count"]
+[ext_resource type="Texture2D" path="res://assets/generated/soldier_2c.png" id="4_soldier"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1_line")
+right_side = false
+speaker = "Граф"
+text = "Ты умён, воин. Забирай поместье на восточной границе."
+portrait = ExtResource("3_count")
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1_line")
+right_side = true
+speaker = "Солдат"
+text = "Говорят, от него остались одни руины."
+portrait = ExtResource("4_soldier")
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("1_line")
+right_side = false
+speaker = "Граф"
+text = "Леса кишат разбойниками, люди разбежались. Считай это моим подарком... и моим испытанием."
+portrait = ExtResource("3_count")
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("1_line")
+right_side = true
+speaker = "Солдат"
+text = "Я не боюсь работы, милорд."
+portrait = ExtResource("4_soldier")
+
+[resource]
+script = ExtResource("2_dialogue")
+id = "aftermath"
+title = "После партии: граф держит слово"
+lines = Array[ExtResource("1_line")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4")])

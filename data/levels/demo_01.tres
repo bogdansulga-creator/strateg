@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_stats.gd" id="1_3lmm0"]
+[ext_resource type="Script" path="res://scripts/level_data.gd" id="2_6vi82"]
+[ext_resource type="Resource" path="res://data/units/pitchfork.tres" id="3_82kls"]
+[ext_resource type="Resource" path="res://data/units/sword.tres" id="4_ht3s0"]
+[ext_resource type="Resource" path="res://data/levels/demo_02.tres" id="5_next"]
+
+[resource]
+script = ExtResource("2_6vi82")
+id = "demo_01"
+title = "Демо: первый бой"
+objective = "Цель: разбить противника."
+hint = "Клик по своему бойцу — выбор, потом по соседнему гексу — шаг. Подведи бойца к врагу и ударь: победа — когда врагов не осталось."
+tutorial_pages = Array[Dictionary]([{
+"title": "Вилы",
+"unit": ExtResource("3_82kls")
+}, {
+"title": "Мечник",
+"unit": ExtResource("4_ht3s0"),
+"hint": "Броня в демке: пока она цела, удар снимает по 2 брони и лишь 1 здоровье; когда осыпалась — удар идёт в здоровье целиком. Щиты и стойка «Защита» в демо выключены — держит встроенная броня."
+}])
+gather_enabled = false
+shields_enabled = false
+block_enabled = false
+start_health_share = 0.75
+win_text = "Противник разбит полностью. Дорога на север открыта."
+next_level = ExtResource("5_next")
+map_layout = Array[String](["GGGGGGGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGGGGGFFGG", "GGGFGGGGGGGGGGGGGGGGFFGG", "GGGFFGGGGGGGGGGGGGGGGGGG", "GGGFFGGGGGGGGGGGGGGGGHGG", "GGGGGGGGGGGGGGGGGGGGHHHG", "GGGGGGGGGGGGGGGGGGGGHHHG", "GGGGGGGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGGGGGGGGG", "GGGFGGGGGGGGGGGGGGGGGGGG", "GGFFGGGGGGGGGGGGGGGGFFFGG", "GGFFFFGGGGGGGGGGGGGFFFGG", "GGGGFGGGGGGGGGGGGGGGFFGG", "GGGGGGGGGGGGGGGGGGGGGGGG"])
+units = Array[Dictionary]([{
+"cell": Vector2i(9, 8),
+"faction": 0,
+"stats": ExtResource("3_82kls")
+}, {
+"cell": Vector2i(10, 8),
+"faction": 0,
+"stats": ExtResource("3_82kls")
+}, {
+"cell": Vector2i(10, 9),
+"faction": 0,
+"stats": ExtResource("3_82kls")
+}, {
+"cell": Vector2i(12, 8),
+"faction": 0,
+"stats": ExtResource("4_ht3s0")
+}, {
+"cell": Vector2i(13, 8),
+"faction": 0,
+"stats": ExtResource("4_ht3s0")
+}, {
+"cell": Vector2i(15, 8),
+"faction": 0,
+"stats": ExtResource("3_82kls")
+}, {
+"cell": Vector2i(16, 8),
+"faction": 0,
+"stats": ExtResource("3_82kls")
+}, {
+"cell": Vector2i(10, 3),
+"faction": 1,
+"stats": ExtResource("4_ht3s0")
+}, {
+"cell": Vector2i(14, 3),
+"faction": 1,
+"stats": ExtResource("4_ht3s0")
+}, {
+"cell": Vector2i(11, 4),
+"faction": 1,
+"stats": ExtResource("3_82kls")
+}, {
+"cell": Vector2i(13, 4),
+"faction": 1,
+"stats": ExtResource("3_82kls")
+}, {
+"cell": Vector2i(12, 5),
+"faction": 1,
+"stats": ExtResource("3_82kls")
+}])

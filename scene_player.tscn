@@ -1,0 +1,475 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="Script" path="res://scripts/scene_player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/sfx.gd" id="2_sfx"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_epilogue_road_v2.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_ambush_after_v2.png" id="37_ambush"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_tavern_v3.png" id="4_tavern"]
+[ext_resource type="AudioStream" path="res://assets/generated/music/epilogue_road.mp3" id="5_music"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_forest_v3.mp3" id="6_amb_forest"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_aftermath_v2.mp3" id="7_amb_aftermath"]
+[ext_resource type="AudioStream" path="res://assets/generated/music/tavern_lute.mp3" id="9_music_tavern"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_tavern_v2.mp3" id="10_amb_tavern"]
+[ext_resource type="AudioStream" path="res://assets/generated/music/road_morning.mp3" id="11_music_road"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_cart_v2.mp3" id="12_amb_cart"]
+[ext_resource type="AudioStream" path="res://assets/generated/music/dread_rising.mp3" id="13_music_dread"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_fire_v2.mp3" id="14_amb_fire"]
+[ext_resource type="AudioStream" path="res://FinalMusicPackFolder/AncientHalls.wav" id="15_music_title"]
+[ext_resource type="AudioStream" path="res://assets/generated/music/graf_theme.mp3" id="16_music_graf"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_village_burning2.mp3" id="17_amb_village"]
+[ext_resource type="AudioStream" path="res://assets/generated/music/lis_theme.mp3" id="18_music_lis"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_battle_fading.mp3" id="19_amb_battle"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_wounded.mp3" id="20_amb_wounded"]
+[ext_resource type="AudioStream" path="res://assets/generated/audio/amb_approach_battle.mp3" id="21_amb_approach"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_village_burning_v2.png" id="22_bg_village"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_battlefield.png" id="23_bg_battle"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_night_square.png" id="24_bg_night"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_after_skirmish.png" id="25_bg_after"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_burning_valley.png" id="26_bg_valley"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_burning_alley_v2.png" id="27_bg_alley"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_forest_glow.png" id="28_bg_forest_glow"]
+[ext_resource type="Texture2D" path="res://assets/generated/irma_1b.png" id="29_irma"]
+[ext_resource type="Texture2D" path="res://assets/generated/fox_reynald_1c.png" id="30_fox"]
+[ext_resource type="Texture2D" path="res://assets/generated/count_khalgar_3.png" id="31_graf"]
+[ext_resource type="Texture2D" path="res://assets/generated/soldier_2c.png" id="32_hero"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_road_cart.png" id="33_road_cart"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_forest_pikes.png" id="34_pikes"]
+[ext_resource type="Texture2D" path="res://assets/generated/scene_forest_departure.png" id="35_departure"]
+[ext_resource type="Texture2D" path="res://assets/generated/carrier_1a.png" id="36_carrier"]
+[ext_resource type="Texture2D" path="res://assets/generated/actor_khalgar.png" id="38_actor"]
+[ext_resource type="Texture2D" path="res://assets/generated/actor_reynald.png" id="40_actor_fox"]
+[ext_resource type="Texture2D" path="res://assets/generated/actor_irma.png" id="41_actor_irma"]
+[ext_resource type="Texture2D" path="res://assets/generated/actor_carrier.png" id="42_actor_carrier"]
+[ext_resource type="Texture2D" path="res://assets/generated/icon_saddle.png" id="43_icon_saddle"]
+[ext_resource type="Texture2D" path="res://assets/generated/icon_grave.png" id="44_icon_grave"]
+[ext_resource type="Script" path="res://scripts/lang_button.gd" id="45_lang"]
+[ext_resource type="Shader" path="res://shaders/portrait_fade.gdshader" id="39_portrait_fade"]
+
+[sub_resource type="ShaderMaterial" id="portrait_mat"]
+shader = ExtResource("39_portrait_fade")
+
+[sub_resource type="StyleBoxFlat" id="sb_portrait_frame"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.05, 0.07, 0.09, 0.5)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.19, 0.35, 0.36, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="sb_wound"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.17, 0.13, 0.04, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.68, 0.24, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
+
+[node name="ScenePlayer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_player")
+background = ExtResource("3_bg")
+block_backgrounds = Array[Texture2D]([null, ExtResource("3_bg"), ExtResource("37_ambush"), ExtResource("28_bg_forest_glow"), ExtResource("23_bg_battle"), ExtResource("22_bg_village"), ExtResource("23_bg_battle"), ExtResource("27_bg_alley"), ExtResource("24_bg_night"), ExtResource("4_tavern"), ExtResource("33_road_cart"), ExtResource("34_pikes"), ExtResource("35_departure"), ExtResource("26_bg_valley"), null])
+block_music = Array[AudioStream]([null, ExtResource("5_music"), null, null, null, ExtResource("16_music_graf"), null, null, ExtResource("18_music_lis"), ExtResource("9_music_tavern"), ExtResource("11_music_road"), null, ExtResource("13_music_dread"), ExtResource("13_music_dread"), ExtResource("15_music_title")])
+block_ambience = Array[AudioStream]([null, ExtResource("6_amb_forest"), ExtResource("20_amb_wounded"), ExtResource("21_amb_approach"), null, ExtResource("17_amb_village"), null, ExtResource("19_amb_battle"), null, ExtResource("10_amb_tavern"), ExtResource("12_amb_cart"), null, ExtResource("7_amb_aftermath"), ExtResource("14_amb_fire"), null])
+portraits = {"Дочка (Ирма)": ExtResource("29_irma"), "Лис (Рейнальд)": ExtResource("30_fox"), "Граф (Хальгар)": ExtResource("31_graf"), "Мужик-возница": ExtResource("36_carrier")}
+actor_portraits = {"Граф (Хальгар)": ExtResource("38_actor"), "Лис (Рейнальд)": ExtResource("40_actor_fox"), "Дочка (Ирма)": ExtResource("41_actor_irma"), "Мужик-возница": ExtResource("42_actor_carrier")}
+block_figures = {8: PackedStringArray("Граф (Хальгар)", "Лис (Рейнальд)")}
+choice_icons = {"седло": ExtResource("43_icon_saddle"), "похоронить": ExtResource("44_icon_grave")}
+dialogue_style = 1
+wound_marker = "Легкое ранение"
+wound_title = "Легкое ранение"
+wound_value = "Здоровье: 75%"
+wound_notice_portrait = ExtResource("32_hero")
+wound_notice_tint = Color(1, 0.62, 0.55, 1)
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.09, 0.32)
+
+[node name="TitleEmblem" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -400.0
+offset_right = 150.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ActorRight" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -580.0
+offset_top = -800.0
+offset_right = -30.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ActorLeft" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -640.0
+offset_right = 470.0
+offset_bottom = 20.0
+grow_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ActorMid" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1090.0
+offset_top = -770.0
+offset_right = -540.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 16
+
+[node name="Column" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PageTitle" type="Label" parent="Margin/Column/TopBar"]
+layout_mode = 2
+text = "Демо"
+
+[node name="Spacer" type="Control" parent="Margin/Column/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pocket" type="Label" parent="Margin/Column/TopBar"]
+layout_mode = 2
+text = ""
+
+[node name="BackButton" type="Button" parent="Margin/Column/TopBar"]
+layout_mode = 2
+text = "В меню демо"
+
+[node name="LangButton" type="Button" parent="Margin/Column/TopBar"]
+layout_mode = 2
+text = "EN"
+script = ExtResource("45_lang")
+
+[node name="Stage" type="Control" parent="Margin/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Choices" type="VBoxContainer" parent="Margin/Column/Stage"]
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -140.0
+offset_right = 540.0
+offset_bottom = 140.0
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="TitleCard" type="VBoxContainer" parent="Margin/Column/Stage"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Main" type="Label" parent="Margin/Column/Stage/TitleCard"]
+layout_mode = 2
+text = "Strateg"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="Margin/Column/Stage/TitleCard"]
+layout_mode = 2
+text = "Глава 0. Дорога и деревня"
+horizontal_alignment = 1
+
+[node name="TitleButton" type="Button" parent="Margin/Column/Stage/TitleCard"]
+custom_minimum_size = Vector2(250, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Начать"
+
+[node name="PortraitFrame" type="PanelContainer" parent="Margin/Column"]
+visible = false
+custom_minimum_size = Vector2(300, 420)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_portrait_frame")
+
+[node name="Portrait" type="TextureRect" parent="Margin/Column/PortraitFrame"]
+layout_mode = 2
+mouse_filter = 2
+material = SubResource("portrait_mat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Plate" type="PanelContainer" parent="Margin/Column"]
+visible = false
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Column/Plate"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NameBox" type="HBoxContainer" parent="Margin/Column/Plate/Rows"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Column/Plate/Rows/NameBox"]
+layout_mode = 2
+text = "Ольгерд"
+
+[node name="Note" type="Label" parent="Margin/Column/Plate/Rows"]
+visible = false
+layout_mode = 2
+text = "(ремарка)"
+autowrap_mode = 3
+
+[node name="TextRow" type="HBoxContainer" parent="Margin/Column/Plate/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Mark" type="ColorRect" parent="Margin/Column/Plate/Rows/TextRow"]
+visible = false
+custom_minimum_size = Vector2(4, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+color = Color(0.24, 0.4, 0.41, 0.85)
+
+[node name="Text" type="Label" parent="Margin/Column/Plate/Rows/TextRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Текст реплики."
+autowrap_mode = 3
+
+[node name="NavRow" type="HBoxContainer" parent="Margin/Column/Plate/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Counter" type="Label" parent="Margin/Column/Plate/Rows/NavRow"]
+layout_mode = 2
+text = "Блок 1 из 1"
+
+[node name="Spacer" type="Control" parent="Margin/Column/Plate/Rows/NavRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NextButton" type="Button" parent="Margin/Column/Plate/Rows/NavRow"]
+layout_mode = 2
+text = "Дальше"
+
+[node name="WoundNotice" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.42
+anchor_right = 0.5
+anchor_bottom = 0.42
+offset_left = -280.0
+offset_top = -75.0
+offset_right = 280.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_wound")
+
+[node name="Rows" type="HBoxContainer" parent="WoundNotice"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Image" type="TextureRect" parent="WoundNotice/Rows"]
+modulate = Color(1, 0.84, 0.66, 1)
+custom_minimum_size = Vector2(110, 150)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("32_hero")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texts" type="VBoxContainer" parent="WoundNotice/Rows"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="WoundNotice/Rows/Texts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.74, 0.34, 1)
+theme_override_font_sizes/font_size = 26
+text = "Легкое ранение"
+
+[node name="Value" type="Label" parent="WoundNotice/Rows/Texts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.8, 0.74, 1)
+theme_override_font_sizes/font_size = 18
+text = "Здоровье: 75%"
+
+[node name="EndCard" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.07, 0.96)
+
+[node name="Center" type="CenterContainer" parent="EndCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rows" type="VBoxContainer" parent="EndCard/Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Logo" type="Label" parent="EndCard/Center/Rows"]
+layout_mode = 2
+text = "Strateg"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="EndCard/Center/Rows"]
+layout_mode = 2
+text = "Глава 0: Дорога и деревня
+(Конец демо-версии)
+
+Спасибо, что сыграли в Strateg!
+Сможет ли наёмник спасти деревню и раскрыть заговор?
+Узнайте в полной версии игры."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Summary" type="Label" parent="EndCard/Center/Rows"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Teaser" type="Label" parent="EndCard/Center/Rows"]
+layout_mode = 2
+text = "Дальше — глава 1: дорога на север."
+horizontal_alignment = 1
+
+[node name="SteamButton" type="Button" parent="EndCard/Center/Rows"]
+layout_mode = 2
+disabled = true
+text = "Добавить в список желаемого в Steam"
+
+[node name="TelegramButton" type="Button" parent="EndCard/Center/Rows"]
+layout_mode = 2
+disabled = true
+text = "Подписаться на новости в Telegram"
+
+[node name="RestartButton" type="Button" parent="EndCard/Center/Rows"]
+layout_mode = 2
+text = "Начать заново"
+
+[node name="MenuButton" type="Button" parent="EndCard/Center/Rows"]
+layout_mode = 2
+text = "В главное меню"
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+volume_db = 0.0
+
+[node name="Sfx" type="Node" parent="."]
+script = ExtResource("2_sfx")
+menu_theme = 0
