@@ -469,5 +469,12 @@
   "Командир. Собирает отряд до 6 единиц: они движутся со скоростью генерала и держатся не дальше 2 гексов от него. Гибель Светоча - условие поражения.": "Commander. Rallies a host of up to 6 units: they move at his speed and stay within 2 hexes of him. The loss of the Light Bearer loses the battle.",
   "Тяжёлая конница. Скорость 2, но лес для неё дорог, а спуск с холма бонуса не даёт. Бесстрашные: идут в бой без поддержки и рейдят по одиночке.": "Heavy horse. Speed 2, but the forest is costly for them, and riding down a hill grants no bonus. Fearless: they charge without support and raid alone.",
   "Ополчение. Без брони, поэтому гибнет с одного удара почти любого противника. Бонус к скорости в лесу.": "Levy. No armour, so almost any foe kills them with one blow. A speed bonus in the forest.",
-  "Металл щита: в блоке броня не осыпается - но только спереди. Демо гасит щиты уровнем.": "Shield metal: braced, its armour does not crumble — but only from the front. The demo disables shields by level."
+  "Металл щита: в блоке броня не осыпается - но только спереди. Демо гасит щиты уровнем.": "Shield metal: braced, its armour does not crumble — but only from the front. The demo disables shields by level.",
+
+  "Нажмите, чтобы начать": "Click to begin",
+  "Клик в любом месте или любая клавиша — игра начнётся, и зазвучит музыка": "Click anywhere or press any key — the game starts and the music comes on",
+  "Звук: вкл": "Sound: on",
+  "Звук: выкл": "Sound: off",
+  "Звук включён — нажми, чтобы выключить": "Sound is on — press to turn it off",
+  "Звук выключен — нажми, чтобы включить": "Sound is off — press to turn it on"
 }

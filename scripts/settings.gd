@@ -23,6 +23,11 @@ const MUSIC_KEY := "music"
 const SFX_KEY := "sfx"
 const VIDEO_SECTION := "video"
 const FULLSCREEN_KEY := "fullscreen"
+## Выключатель всего звука: кнопка «Звук: вкл/выкл» в меню.
+const MUTED_KEY := "muted"
+## Веб: тот же выбор дублируется в localStorage браузера — на случай, если
+## данные сайта вычистят вместе с IndexedDB, где живёт user://.
+const WEB_MUTED_KEY := "strateg_muted"
 ## Громкость тише этой считаем выключенным звуком: -80 дБ.
 const SILENCE_DB := -80.0
 ## Группа узлов Sfx: им говорим применить новую громкость.
@@ -32,6 +37,7 @@ static var _loaded := false
 static var _music: float = 1.0
 static var _sfx: float = 1.0
 static var _fullscreen: bool = false
+static var _muted: bool = false
 
 
 static func _ensure() -> void:
@@ -44,6 +50,11 @@ static func _ensure() -> void:
 	_music = clampf(float(config.get_value(AUDIO_SECTION, MUSIC_KEY, 1.0)), 0.0, 1.0)
 	_sfx = clampf(float(config.get_value(AUDIO_SECTION, SFX_KEY, 1.0)), 0.0, 1.0)
 	_fullscreen = bool(config.get_value(VIDEO_SECTION, FULLSCREEN_KEY, false))
+	if config.has_section_key(AUDIO_SECTION, MUTED_KEY):
+		_muted = bool(config.get_value(AUDIO_SECTION, MUTED_KEY, false))
+	else:
+		# ключа в файле нет (первый запуск): на вебе подсказывает localStorage
+		_muted = _web_read_muted()
 
 
 ## Забывает прочитанное: для тестов, меняющих файл настроек.
@@ -52,6 +63,7 @@ static func reset_cache() -> void:
 	_music = 1.0
 	_sfx = 1.0
 	_fullscreen = false
+	_muted = false
 
 
 ## Громкость музыки: доля 0..1, 1.0 — микс композитора как есть.
@@ -70,6 +82,33 @@ static func sfx_volume() -> float:
 static func fullscreen() -> bool:
 	_ensure()
 	return _fullscreen
+
+
+## Весь звук выключен кнопкой «Звук»: молчат и музыка, и звуки, и клики.
+static func muted() -> bool:
+	_ensure()
+	return _muted
+
+
+## Включает и выключает весь звук: слышно сразу, выбор помнится.
+static func set_muted(on: bool) -> void:
+	_ensure()
+	_muted = on
+	_save()
+	apply_mute()
+	_announce()
+
+
+## Глушит шину Master — единственное место, где думают про mute. В редакторе и
+## в безголовых прогонах молчит: там звук всё равно не играет.
+static func apply_mute() -> void:
+	_ensure()
+	if Engine.is_editor_hint() or DisplayServer.get_name() == "headless":
+		return
+	var bus := AudioServer.get_bus_index("Master")
+	if bus < 0:
+		return
+	AudioServer.set_bus_mute(bus, _muted)
 
 
 ## Прибавка громкости музыки к базовой, дБ: 0 дБ на полной доле.
@@ -120,6 +159,7 @@ static func apply_window() -> void:
 static func apply_all() -> void:
 	_ensure()
 	apply_window()
+	apply_mute()
 
 
 static func _save() -> void:
@@ -130,7 +170,9 @@ static func _save() -> void:
 	config.set_value(AUDIO_SECTION, MUSIC_KEY, _music)
 	config.set_value(AUDIO_SECTION, SFX_KEY, _sfx)
 	config.set_value(VIDEO_SECTION, FULLSCREEN_KEY, _fullscreen)
+	config.set_value(AUDIO_SECTION, MUTED_KEY, _muted)
 	config.save(path)
+	_web_write_muted()
 
 
 ## Смена громкости слышна сразу: узлы Sfx перечитывают её.
@@ -140,3 +182,20 @@ static func _announce() -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree != null:
 		tree.call_group(AUDIO_GROUP, "apply_volumes")
+
+
+## Веб: выбор mute читается из localStorage браузера. Вне веба молчит.
+static func _web_read_muted() -> bool:
+	if not OS.has_feature("web"):
+		return false
+	var value: Variant = JavaScriptBridge.eval(
+			"window.localStorage.getItem('%s') || ''" % WEB_MUTED_KEY)
+	return typeof(value) == TYPE_STRING and String(value) == "1"
+
+
+## Веб: тот же выбор дублируется в localStorage. Вне веба молчит.
+static func _web_write_muted() -> void:
+	if not OS.has_feature("web"):
+		return
+	JavaScriptBridge.eval("window.localStorage.setItem('%s', '%s')" % [
+			WEB_MUTED_KEY, "1" if _muted else "0"])

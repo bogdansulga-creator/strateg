@@ -91,6 +91,9 @@ func _ready() -> void:
 			battle.unit_blocked.connect(_on_unit_blocked)
 	if movement != null and not movement.unit_moved.is_connected(_on_unit_moved):
 		movement.unit_moved.connect(_on_unit_moved)
+	if TitleGate.gate_pending:
+		# титульный оверлей ждёт жеста игрока: музыка заиграет после него
+		return
 	_play_music()
 
 
@@ -162,6 +165,14 @@ func stop_music() -> void:
 func apply_volumes() -> void:
 	if _music != null:
 		_music.volume_db = music_db + GameSettings.music_gain_db()
+
+
+## Заводит музыку после жеста игрока: титульный оверлей зовёт это, когда снимает
+## паузу. Если музыка уже играет или звука нет, молчит.
+func start_audio() -> void:
+	if _music == null or _music.playing:
+		return
+	_play_music()
 
 
 func _on_hover() -> void:

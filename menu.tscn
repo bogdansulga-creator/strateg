@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" path="res://assets/generated/emblem_strateg.png" id="2_emblem"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/generated/cover_2_hall.png" id="5_cover"]
 [ext_resource type="Script" path="res://scripts/lang_button.gd" id="6_lang"]
 [ext_resource type="Script" path="res://scripts/settings_panel.gd" id="7_settings"]
+[ext_resource type="Script" path="res://scripts/title_gate.gd" id="8_gate"]
+[ext_resource type="Script" path="res://scripts/mute_button.gd" id="9_mute"]
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -167,5 +169,62 @@ offset_bottom = 58.0
 grow_horizontal = 0
 script = ExtResource("6_lang")
 
+[node name="MuteButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -570.0
+offset_top = 18.0
+offset_right = -400.0
+offset_bottom = 58.0
+grow_horizontal = 0
+tooltip_text = "Звук включён — нажми, чтобы выключить"
+text = "Звук: вкл"
+script = ExtResource("9_mute")
+
 [node name="Sfx" type="Node" parent="."]
 script = ExtResource("4_sfx")
+
+[node name="TitleGate" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_gate")
+
+[node name="Shade" type="ColorRect" parent="TitleGate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.92)
+
+[node name="Center" type="VBoxContainer" parent="TitleGate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="StartButton" type="Button" parent="TitleGate/Center"]
+custom_minimum_size = Vector2(380, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Нажмите, чтобы начать"
+tooltip_text = "Клик в любом месте или любая клавиша — игра начнётся, и зазвучит музыка"
+
+[node name="Hint" type="Label" parent="TitleGate/Center"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.82, 0.78, 0.68, 1)
+theme_override_font_sizes/font_size = 16
+text = "Клик в любом месте или любая клавиша — игра начнётся, и зазвучит музыка"
+horizontal_alignment = 1
