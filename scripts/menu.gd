@@ -50,7 +50,7 @@ const COVER_NAMES: Array[String] = [
 		tagline_text = value
 		_apply_look()
 ## Сторона квадрата эмблемы в пикселях.
-@export var emblem_size: float = 300.0:
+@export var emblem_size: float = 280.0:
 	set(value):
 		emblem_size = maxf(value, 32.0)
 		_apply_look()
@@ -115,38 +115,38 @@ func _ready() -> void:
 	var sfx := get_node_or_null("Sfx") as Sfx
 	if sfx != null:
 		sfx.wire_ui(self)
-	var play := get_node_or_null("Column/Columns/GameColumn/PlayButton") as Button
+	var play := get_node_or_null("Column/Buttons/PlayButton") as Button
 	if play != null:
 		play.pressed.connect(_open.bind(game_scene))
 		play.grab_focus()
 	# «Продолжить» живая только когда кампания уже начата: ведёт в последний бой
-	var resume := get_node_or_null("Column/Columns/GameColumn/ContinueButton") as Button
+	var resume := get_node_or_null("Column/Buttons/ContinueButton") as Button
 	if resume != null:
 		resume.disabled = CampaignProgress.last_id().is_empty()
 		_refresh_resume_hint()
 		resume.pressed.connect(_on_resume)
-	var levels := get_node_or_null("Column/Columns/WorkColumn/LevelsButton") as Button
+	var levels := get_node_or_null("Column/Buttons/LevelsButton") as Button
 	if levels != null:
 		levels.pressed.connect(_open.bind(levels_scene))
-	var dialogues := get_node_or_null("Column/Columns/WorkColumn/DialoguesButton") as Button
+	var dialogues := get_node_or_null("Column/Buttons/DialoguesButton") as Button
 	if dialogues != null:
 		dialogues.pressed.connect(_open.bind(dialogues_scene))
-	var script_button := get_node_or_null("Column/Columns/WorkColumn/ScriptButton") as Button
+	var script_button := get_node_or_null("Column/Buttons/ScriptButton") as Button
 	if script_button != null:
 		script_button.pressed.connect(_open.bind(demo_script_scene))
-	var map_button := get_node_or_null("Column/Columns/GameColumn/MapButton") as Button
+	var map_button := get_node_or_null("Column/Buttons/MapButton") as Button
 	if map_button != null:
 		map_button.pressed.connect(_open.bind(map_scene))
-	var village_button := get_node_or_null("Column/Columns/GameColumn/VillageButton") as Button
+	var village_button := get_node_or_null("Column/Buttons/VillageButton") as Button
 	if village_button != null:
 		village_button.pressed.connect(_open.bind(village_scene))
-	var sandbox := get_node_or_null("Column/Columns/GameColumn/SandboxButton") as Button
+	var sandbox := get_node_or_null("Column/Buttons/SandboxButton") as Button
 	if sandbox != null:
 		sandbox.pressed.connect(_open.bind(sandbox_scene))
-	var quit_button := get_node_or_null("Column/Columns/GameColumn/QuitButton") as Button
+	var quit_button := get_node_or_null("Column/Buttons/QuitButton") as Button
 	if quit_button != null:
 		quit_button.pressed.connect(_quit)
-	var settings_button := get_node_or_null("Column/Columns/GameColumn/SettingsButton") as Button
+	var settings_button := get_node_or_null("Column/Buttons/SettingsButton") as Button
 	if settings_button != null:
 		settings_button.pressed.connect(_on_settings_pressed)
 
@@ -241,7 +241,7 @@ func _on_resume() -> void:
 func _refresh_demo_button() -> void:
 	if not is_inside_tree():
 		return
-	var demo := get_node_or_null("Column/Columns/WorkColumn/DemoButton") as Button
+	var demo := get_node_or_null("Column/Buttons/DemoButton") as Button
 	if demo == null:
 		return
 	demo.disabled = demo_menu_scene.is_empty()
@@ -265,7 +265,7 @@ func _on_demo_pressed() -> void:
 
 ## Подсказка «Продолжить»: по состоянию кампании и на текущем языке.
 func _refresh_resume_hint() -> void:
-	var resume := get_node_or_null("Column/Columns/GameColumn/ContinueButton") as Button
+	var resume := get_node_or_null("Column/Buttons/ContinueButton") as Button
 	if resume == null:
 		return
 	resume.tooltip_text = Lang.l("Вернуться в последний бой кампании") if not resume.disabled \

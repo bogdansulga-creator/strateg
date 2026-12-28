@@ -49,12 +49,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
-theme_override_constants/separation = 14
+theme_override_constants/separation = 10
 
 [node name="Emblem" type="TextureRect" parent="Column"]
 layout_mode = 2
 size_flags_horizontal = 4
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(280, 280)
 texture = ExtResource("2_emblem")
 expand_mode = 1
 stretch_mode = 5
@@ -83,56 +83,34 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "гексовая стратегия: строй, манёвр, местность"
 
-[node name="Columns" type="HBoxContainer" parent="Column"]
+[node name="Buttons" type="VBoxContainer" parent="Column"]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 28
+theme_override_constants/separation = 6
 
-[node name="GameColumn" type="VBoxContainer" parent="Column/Columns"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="GameTitle" type="Label" parent="Column/Columns/GameColumn"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.66, 0.5, 1)
-theme_override_font_sizes/font_size = 16
-text = "Игра"
-horizontal_alignment = 1
-
-[node name="ContinueButton" type="Button" parent="Column/Columns/GameColumn"]
-custom_minimum_size = Vector2(260, 46)
+[node name="ContinueButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 38)
 layout_mode = 2
 text = "Продолжить"
 tooltip_text = "Вернуться в последний бой кампании"
 
-[node name="SettingsButton" type="Button" parent="Column/Columns/GameColumn"]
-custom_minimum_size = Vector2(260, 46)
+[node name="DemoButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 38)
+layout_mode = 2
+text = "Начать Демо"
+tooltip_text = "Демо: меню демо — начать или продолжить"
+
+[node name="SettingsButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 38)
 layout_mode = 2
 text = "Настройки"
 tooltip_text = "Громкость музыки и звуков, полный экран"
 
-[node name="QuitButton" type="Button" parent="Column/Columns/GameColumn"]
-custom_minimum_size = Vector2(260, 46)
+[node name="QuitButton" type="Button" parent="Column/Buttons"]
+custom_minimum_size = Vector2(260, 38)
 layout_mode = 2
 text = "Выход"
 tooltip_text = "Закрыть игру"
-
-[node name="WorkColumn" type="VBoxContainer" parent="Column/Columns"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="WorkTitle" type="Label" parent="Column/Columns/WorkColumn"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.66, 0.5, 1)
-theme_override_font_sizes/font_size = 16
-text = "Рабочее"
-horizontal_alignment = 1
-
-[node name="DemoButton" type="Button" parent="Column/Columns/WorkColumn"]
-custom_minimum_size = Vector2(260, 46)
-layout_mode = 2
-text = "Начать Демо"
-tooltip_text = "Демо: меню демо — начать или продолжить"
 
 [node name="SettingsPanel" type="Control" parent="."]
 visible = false

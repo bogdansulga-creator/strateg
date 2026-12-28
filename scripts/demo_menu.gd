@@ -79,12 +79,8 @@ const COVER_NAMES: Array[String] = [
 		_refresh_buttons()
 ## Сцена боя: её поднимают «Продолжить» и «Начать сначала».
 @export_file("*.tscn") var game_scene: String = "res://Main.tscn"
-## Сцена, которую открывает кнопка «Карта Волков»: карта земли с местами-делами.
-@export_file("*.tscn") var region_scene: String = "res://region_map.tscn"
 ## Плеер сцен: «Начать сначала» и «Продолжить» идут через сцены сценария.
 @export_file("*.tscn") var scene_player_scene: String = "res://scene_player.tscn"
-## Пролог-видеоряд: кнопка «Пролог»; после просмотра сцена сама вернёт в это меню.
-@export_file("*.tscn") var prologue_scene: String = "res://prologue_2d.tscn"
 ## Сцена, которую открывает кнопка «В главное меню».
 @export_file("*.tscn") var menu_scene: String = "res://menu.tscn"
 
@@ -114,16 +110,10 @@ func _ready() -> void:
 	var resume := _button("ContinueButton")
 	if resume != null:
 		resume.pressed.connect(_on_resume)
-	var prologue := _button("PrologueButton")
-	if prologue != null:
-		prologue.pressed.connect(_on_prologue)
 	var start := _button("StartButton")
 	if start != null:
 		start.pressed.connect(_on_start)
 		start.grab_focus()
-	var map_button := _button("MapButton")
-	if map_button != null:
-		map_button.pressed.connect(_on_map)
 	var quit_button := _button("QuitButton")
 	if quit_button != null:
 		quit_button.pressed.connect(_quit)
@@ -177,11 +167,6 @@ func _refresh_buttons() -> void:
 			hint = Lang.l("Демо: продолжить с места в сценарии")
 		resume.disabled = not started
 		resume.tooltip_text = hint
-	var prologue := _button("PrologueButton")
-	if prologue != null:
-		prologue.disabled = prologue_scene.is_empty()
-		prologue.tooltip_text = Lang.l("Видео-пролог: засада на лесной дороге") \
-				if not prologue.disabled else Lang.l("Сцена пролога не назначена")
 	var start := _button("StartButton")
 	if start != null:
 		start.disabled = scene_player_scene.is_empty()
@@ -261,18 +246,6 @@ func _on_resume() -> void:
 				index = maxi(0, script.index_after_battle(last.id))
 	ScenePlayer.pending_index = index
 	_open(scene_player_scene)
-
-
-## «Пролог»: катсцена-видеоряд; в конце сцена сама вернёт в это меню.
-func _on_prologue() -> void:
-	_open(prologue_scene)
-
-
-## «Карта Волков»: карта земли, на ней — места-дела; «Назад» вернёт в это меню.
-func _on_map() -> void:
-	RegionMap.return_scene = scene_file_path if not scene_file_path.is_empty() \
-			else "res://demo_menu.tscn"
-	_open(region_scene)
 
 
 ## «Начать сначала»: память демо стирается, сценарий играется с заставки.
