@@ -222,9 +222,19 @@ func _play_music() -> void:
 	_music.play()
 
 
-## Крутит WAV по кругу: настройка прямо у загруженного потока, импорт не нужен.
+## Крутит WAV или OGG по кругу: настройка прямо у загруженного потока, импорт не
+## нужен. Музыки магазина в веб-сборке нет в WAV (в пресете Web она исключена),
+## там рядом лежит OGG с тем же именем — его и берём.
 func _looped_stream(path: String) -> AudioStream:
-	var stream: AudioStream = load(path)
+	var stream: AudioStream = null
+	if ResourceLoader.exists(path):
+		stream = load(path)
+	elif path.ends_with(".wav"):
+		var ogg := path.get_basename() + ".ogg"
+		if ResourceLoader.exists(ogg):
+			stream = load(ogg)
+	if stream == null:
+		return null
 	if stream is AudioStreamWAV:
 		var wav: AudioStreamWAV = stream
 		var bytes := 2 if wav.format == AudioStreamWAV.FORMAT_16_BITS else 1
@@ -232,6 +242,9 @@ func _looped_stream(path: String) -> AudioStream:
 		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		wav.loop_begin = 0
 		wav.loop_end = floori(float(wav.data.size()) / float(bytes * channels))
+	elif stream is AudioStreamOggVorbis:
+		var vorbis: AudioStreamOggVorbis = stream
+		vorbis.loop = true
 	return stream
 
 
